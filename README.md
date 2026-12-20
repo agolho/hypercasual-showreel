@@ -1,14 +1,36 @@
 # Hypercasual Showreel: code highlights
 
-Selected Unity/C# from the mobile games I led at On Off Games (2022–2023), the browser showreel that plays them back to back, and StreetCat, a top-down action/management prototype.
+Selected Unity/C# from the mobile games I led at On Off Games (2022–2023), from StreetCat (a top-down action/management prototype), and from the browser showreel that plays the games back to back.
 
 This repo is for reading. It holds only my own scripts, picked for the ideas in them. The full projects, their art, and every third-party or paid plugin they use (DOTween, Odin, Easy Save, VFX packs and so on) are not here, so the files will not compile on their own.
 
-**Play the showreel:** [agolho.github.io](https://agolho.github.io)
+<p align="center">
+  <img src="media/showreel.gif" width="240" alt="The showreel: Alphabet Rush, Guitar Hi Rush, Seesaw Idle, Toy Car Run, Medusa and Dragon Action Master played live by bots">
+</p>
+<p align="center"><a href="media/showreel.mp4">Full 60-second reel (MP4)</a> · <a href="https://agolho.github.io">Play it in the browser</a></p>
 
 ---
 
-## 1. The showreel: six games, one seamless reel
+## 1. From the games
+
+| Game | Technique | Where |
+|---|---|---|
+| **Guitar Hi Rush** | **Adaptive music.** The song is split into stems (drums, bass, two rhythm, two lead). Your combo picks a "music level", and the stems switch on or off only on the next 8-beat boundary, so the band always changes on the bar. A beat clock publishes beat, half-beat, 8 and 16 events that gameplay and VFX subscribe to. | [`BeatManager.cs`](games/guitar-hi-rush/BeatManager.cs#L130), [quantized switch](games/guitar-hi-rush/BeatManager.cs#L206) |
+| **Toy Car Run** | **Shoot-to-upgrade gates.** Bullets raise a gate's bonus up to per-level caps, the gate turns green or red with the sign, punches on every hit, and completed brick gates fill up and launch a craftable brick onto the conveyor. | [`Gate.cs`](games/toy-car-run/Gate.cs#L158) |
+| **Medusa Action Master** | **Skill-to-effect table.** Hit effects are looked up from a `Skills → Action` dictionary, so adding a skill is one line; snake-hair strikes cycle through six bone chains with a cooldown. | [`Snakes.cs`](games/medusa-action-master/Snakes.cs#L44) |
+
+## 2. StreetCat
+
+A top-down game where the player clears districts, collects resources and directs helpers against enemy types.
+
+| Technique | Where |
+|---|---|
+| **Visibility checks that schedule themselves.** Each world object works out the soonest moment the player could possibly reach its view distance (distance left ÷ player speed) and sleeps until then. Far objects are checked rarely and near ones often, without a global per-frame loop. | [`VisibilityBehaviour.cs`](streetcat/world/VisibilityBehaviour.cs#L89) |
+| **Logic stays, looks stream.** World objects keep their gameplay state alive, but their cosmetic models are taken from a pool when they become visible and handed back when they don't. | [`OmniObject.cs`](streetcat/world/OmniObject.cs#L42), [`BasePoolObject.cs`](streetcat/world/BasePoolObject.cs) |
+| **A task stack for player states.** Zones push a `StateData` (collect, fight, give resources) when the player walks in and remove it on exit; the player always runs the newest task still in the stack and falls back to free roam when it's empty. Overlapping zones resolve themselves. | [`Player.cs` task list](streetcat/player/Player.cs#L290), [`StateData.cs`](streetcat/player/StateData.cs), [`PlayerState.cs`](streetcat/player/PlayerState.cs) |
+| **One enemy base, many behaviours.** Detection, chase, return-to-post and animation live in an abstract base; each enemy only overrides how it attacks. The Jumper telegraphs with a ground decal that tracks you for a second, then lands on that spot. | [`BaseEnemyAI.cs`](streetcat/ai/BaseEnemyAI.cs#L167), [`JumperAI.cs`](streetcat/ai/JumperAI.cs), [`BomberAI.cs`](streetcat/ai/BomberAI.cs) |
+
+## 3. The showreel: six games, one seamless reel
 
 `showreel/` is a small framework that loads old games, each written separately on Unity 2021, into one Unity 6 project and plays them back to back in the browser with no loading screens. Every beat is the real game running live, played by a bot.
 
@@ -30,25 +52,6 @@ This repo is for reading. It holds only my own scripts, picked for the ideas in 
 | **Build-time asset diet.** Alphabet Rush ships 30+ level prefabs, but the reel opens three. For WebGL builds only, unused level slots are remapped to kept levels and their assets are parked outside `Resources`, then everything is restored after the build. | [`WebTrim.cs`](showreel/build/WebTrim.cs#L28) |
 | **Getting past GitHub's 100 MB limit.** The build's data file is split into 48 MB parts; the page template fetches them in parallel with progress and joins them into a Blob for the Unity loader. | [`DevBuild.SplitData`](showreel/build/DevBuild.cs#L11), [`webgl-template.html`](showreel/build/webgl-template.html#L47) |
 | **Unattended smoke tests.** Run any build with `-autoshot <dir>` and it captures timed screenshots with fps and quits, so a port can be checked without anyone at the keyboard. | [`AutoShot.cs`](showreel/AutoShot.cs) |
-
-## 2. From the games
-
-| Game | Technique | Where |
-|---|---|---|
-| **Guitar Hi Rush** | **Adaptive music.** The song is split into stems (drums, bass, two rhythm, two lead). Your combo picks a "music level", and the stems switch on or off only on the next 8-beat boundary, so the band always changes on the bar. A beat clock publishes beat, half-beat, 8 and 16 events that gameplay and VFX subscribe to. | [`BeatManager.cs`](games/guitar-hi-rush/BeatManager.cs#L130), [quantized switch](games/guitar-hi-rush/BeatManager.cs#L206) |
-| **Toy Car Run** | **Shoot-to-upgrade gates.** Bullets raise a gate's bonus up to per-level caps, the gate turns green or red with the sign, punches on every hit, and completed brick gates fill up and launch a craftable brick onto the conveyor. | [`Gate.cs`](games/toy-car-run/Gate.cs#L158) |
-| **Medusa Action Master** | **Skill-to-effect table.** Hit effects are looked up from a `Skills → Action` dictionary, so adding a skill is one line; snake-hair strikes cycle through six bone chains with a cooldown. | [`Snakes.cs`](games/medusa-action-master/Snakes.cs#L44) |
-
-## 3. StreetCat
-
-A top-down game where the player clears districts, collects resources and directs helpers against enemy types.
-
-| Technique | Where |
-|---|---|
-| **Visibility checks that schedule themselves.** Each world object works out the soonest moment the player could possibly reach its view distance (distance left ÷ player speed) and sleeps until then. Far objects are checked rarely and near ones often, without a global per-frame loop. | [`VisibilityBehaviour.cs`](streetcat/world/VisibilityBehaviour.cs#L89) |
-| **Logic stays, looks stream.** World objects keep their gameplay state alive, but their cosmetic models are taken from a pool when they become visible and handed back when they don't. | [`OmniObject.cs`](streetcat/world/OmniObject.cs#L42), [`BasePoolObject.cs`](streetcat/world/BasePoolObject.cs) |
-| **A task stack for player states.** Zones push a `StateData` (collect, fight, give resources) when the player walks in and remove it on exit; the player always runs the newest task still in the stack and falls back to free roam when it's empty. Overlapping zones resolve themselves. | [`Player.cs` task list](streetcat/player/Player.cs#L290), [`StateData.cs`](streetcat/player/StateData.cs), [`PlayerState.cs`](streetcat/player/PlayerState.cs) |
-| **One enemy base, many behaviours.** Detection, chase, return-to-post and animation live in an abstract base; each enemy only overrides how it attacks. The Jumper telegraphs with a ground decal that tracks you for a second, then lands on that spot. | [`BaseEnemyAI.cs`](streetcat/ai/BaseEnemyAI.cs#L167), [`JumperAI.cs`](streetcat/ai/JumperAI.cs), [`BomberAI.cs`](streetcat/ai/BomberAI.cs) |
 
 ---
 
