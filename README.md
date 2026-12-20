@@ -1,10 +1,10 @@
 # Hypercasual Showreel: code highlights
 
-Selected Unity/C# from mobile games I built as the sole developer at On Off Games (2022–2024), from StreetCat (a top-down action/management prototype where I was lead developer), and from the browser showreel that plays the games back to back.
+Selected Unity/C# from mobile games I built as the sole developer at On Off Games (2022–2024), from an unreleased top-down hybrid-casual action game where I was lead developer (working title StreetCat, so its folder is `streetcat/`), and from the browser showreel that plays the games back to back.
 
 This repo is for reading. It holds only my own scripts, picked for the ideas in them. The full projects, their art, and every third-party or paid plugin they use (DOTween, Odin, Easy Save, VFX packs and so on) are not here, so the files will not compile on their own.
 
-The game and StreetCat scripts come straight from the original projects. The showreel framework is new: I designed it and built it with Claude Code as a pair programmer, and the architecture and every review decision are mine.
+The game scripts come straight from the original projects. The showreel framework is new: I designed it and built it with Claude Code as a pair programmer, and the architecture and every review decision are mine.
 
 <p align="center">
   <img src="media/showreel.gif" width="240" alt="The showreel: Alphabet Rush, Guitar Hi Rush, Seesaw Idle, Toy Car Run, Medusa and Dragon Action Master played live by bots">
@@ -21,7 +21,7 @@ The game and StreetCat scripts come straight from the original projects. The sho
 | **Toy Car Run** | **Shoot-to-upgrade gates.** Bullets raise a gate's bonus up to per-level caps, the gate turns green or red with the sign, punches on every hit, and completed brick gates fill up and launch a craftable brick onto the conveyor. | [`Gate.cs`](games/toy-car-run/Gate.cs#L158) |
 | **Medusa Action Master** | **Skill-to-effect table.** Hit effects are looked up from a `Skills → Action` dictionary, so adding a skill is one line; snake-hair strikes cycle through six bone chains with a cooldown. | [`Snakes.cs`](games/medusa-action-master/Snakes.cs#L44) |
 
-## 2. StreetCat
+## 2. Unreleased hybrid-casual action game (lead developer)
 
 A top-down game where the player clears districts, collects resources and directs helpers against enemy types.
 
