@@ -1,6 +1,6 @@
 # Hypercasual Showreel: code highlights
 
-Selected Unity/C# from the mobile games I led at On Off Games (2022–2023), from StreetCat (a top-down action/management prototype), and from the browser showreel that plays the games back to back.
+Selected Unity/C# from mobile games I built as the sole developer at On Off Games (2022–2024), from StreetCat (a top-down action/management prototype where I was lead developer), and from the browser showreel that plays the games back to back.
 
 This repo is for reading. It holds only my own scripts, picked for the ideas in them. The full projects, their art, and every third-party or paid plugin they use (DOTween, Odin, Easy Save, VFX packs and so on) are not here, so the files will not compile on their own.
 
