@@ -4,6 +4,8 @@ Selected Unity/C# from mobile games I built as the sole developer at On Off Game
 
 This repo is for reading. It holds only my own scripts, picked for the ideas in them. The full projects, their art, and every third-party or paid plugin they use (DOTween, Odin, Easy Save, VFX packs and so on) are not here, so the files will not compile on their own.
 
+The game and StreetCat scripts come straight from the original projects. The showreel framework is new: I designed it and built it with Claude Code as a pair programmer, and the architecture and every review decision are mine.
+
 <p align="center">
   <img src="media/showreel.gif" width="240" alt="The showreel: Alphabet Rush, Guitar Hi Rush, Seesaw Idle, Toy Car Run, Medusa and Dragon Action Master played live by bots">
 </p>
